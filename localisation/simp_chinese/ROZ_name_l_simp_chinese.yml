@@ -87,12 +87,12 @@ l_simp_chinese:
   NAME_roz_abyss_madgod_boss: "神躯"
   NAME_roz_abyss_pioneer_1: "信使"
 
-  suigintou_backstory: "§g来自黑洞之门的神秘存在§!\n§rN之领域的永恒掌控者§!\n§R不可言说的伟岸身躯§!\n§M蔷薇少女第一人偶——水银灯§!"
+  suigintou_backstory: "§g来自黑洞之门的神秘存在§!\n§rN之领域的永恒掌控者§!\n§R背负逆十字的黑翼女王§!\n§M蔷薇少女第一人偶——水银灯§!"
   suigintou_scientist_catch_phrase: "我们穷极一切能到达的宇宙尽头只有这边银河系的边缘了吧…"
   suigintou_commander_catch_phrase: "愿你玩得愉快哦"
   suigintou_official_catch_phrase: ""
 
-  kirakishou_backstory: "§rN之领域的心灵梦魇§!\n§W纯净无瑕的苍白蔷薇§!\n§R横亘于历史中的灰暗与诡秘§!\n§P蔷薇少女第七人偶——雪华绮晶§!"
+  kirakishou_backstory: "§rN之领域的心灵梦魇§!\n§W纯净无瑕的苍白蔷薇§!\n§R横亘于历史中的灰暗与诡异§!\n§P蔷薇少女第七人偶——雪华绮晶§!"
   kirakishou_official_catch_phrase: ""
   kirakishou_commander_catch_phrase: ""
   kirakishou_scientist_catch_phrase: ""
@@ -102,11 +102,12 @@ l_simp_chinese:
   shinku_commander_catch_phrase: ""
   shinku_scientist_catch_phrase: ""
 
-  hinaichigo_backstory: "§H天真草莓的咏叹§!\n§c稚嫩园丁的永恒童话§!\n§Y纯真梦境的金色守护者§!\n§d蔷薇少女第六人偶——雏莓§!"
+  hinaichigo_backstory: "§H天真草莓的咏叹§!\n§crN之领域的永恒童话§!\n§Y纯真梦境的金色守护者§!\n§d蔷薇少女第六人偶——雏莓§!"
   hinaichigo_official_catch_phrase: ""
   hinaichigo_commander_catch_phrase: ""
   hinaichigo_scientist_catch_phrase: ""
 
+  Laplace's_demon_backstory: "§W立于高维的俯瞰者§!\n§Y洞悉一切的旁观者§!\n§H裁断爱丽丝游戏的监督§!\n——拉普拉斯之魔。"
 
 
 

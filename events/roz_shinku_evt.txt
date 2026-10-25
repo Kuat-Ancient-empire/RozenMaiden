@@ -2506,11 +2506,28 @@ country_event = {
     trigger = {
         is_ai = no
     }
-    location = event_target:roz_outland_planet@root.solar_system.star
+    #入口事件用稳定的首都定位；上游 event target 可能因读档或天体被毁而失效
+    location = root.capital_scope
     immediate = {
+        #兜底：故乡行星目标失效时，用 carrier flag 从黑洞行星所在系统反推
+        if = {
+            limit = { NOT = { exists = event_target:roz_outland_planet@root } }
+            event_target:roz_outland_main_black_hole@root? = {
+                solar_system? = {
+                    random_system_planet = {
+                        limit = { has_carrier_flag = roz_outland_planet }
+                        save_global_event_target_as = roz_outland_planet@root
+                    }
+                }
+            }
+        }
+        #统一按行星保存黑洞目标，避免被恒星覆盖导致后续定位与巨构判定不一致
         event_target:roz_outland_planet@root? = {
             solar_system? = {
-                star = { save_global_event_target_as = roz_outland_main_black_hole@root }
+                random_system_planet = {
+                    limit = { has_carrier_flag = roz_outland_main_black_hole }
+                    save_global_event_target_as = roz_outland_main_black_hole@root
+                }
             }
         }
     }
@@ -2543,12 +2560,27 @@ country_event = {   #部署墨水人诱饵装置
             has_country_flag = roz_SK_4_decoyII_start
         }
     }
-    location = event_target:roz_outland_main_black_hole@root
+    location = root.capital_scope
     immediate = {
         set_country_flag = roz_SK_4_decoyII_start
+        #兜底重建故乡行星目标
+        if = {
+            limit = { NOT = { exists = event_target:roz_outland_planet@root } }
+            event_target:roz_outland_main_black_hole@root? = {
+                solar_system? = {
+                    random_system_planet = {
+                        limit = { has_carrier_flag = roz_outland_planet }
+                        save_global_event_target_as = roz_outland_planet@root
+                    }
+                }
+            }
+        }
         event_target:roz_outland_planet@root? = {
             solar_system? = {
-                star = { save_global_event_target_as = roz_outland_main_black_hole@root }
+                random_system_planet = {
+                    limit = { has_carrier_flag = roz_outland_main_black_hole }
+                    save_global_event_target_as = roz_outland_main_black_hole@root
+                }
             }
         }
     }
@@ -2568,26 +2600,34 @@ country_event = {   #装置部署完成
         is_ai = no
     }
     immediate = {
+        #目标失效时按 carrier flag 重建
+        event_target:roz_outland_planet@root? = {
+            solar_system? = {
+                random_system_planet = {
+                    limit = { has_carrier_flag = roz_outland_main_black_hole }
+                    save_global_event_target_as = roz_outland_main_black_hole@root
+                }
+            }
+        }
         event_target:roz_outland_main_black_hole@root? = {
             create_ambient_object = {
                 type = roz_outland_main_black_hole_station
             }
         }
+        #排程移到 immediate：即使事件显示异常，也不会漏掉 522
+        country_event = {
+            id = roz_shinku_evt.522
+            days = 31
+        }
     }
     show_sound = event_activating_unknown_technology
-    location = event_target:roz_outland_main_black_hole@root
+    location = root.capital_scope
     option = {
         name = roz_shinku_evt.521.aa
         event_target:roz_outland_main_black_hole@root? = {
             create_ambient_object = {
                 type = roz_SK4_decoyII_beacon
                 location = this
-            }
-        }
-        hidden_effect = {
-            country_event = {
-                id = roz_shinku_evt.522
-                days = 31
             }
         }
     }
@@ -2603,7 +2643,7 @@ country_event = {   #抵达
     trigger = {
         is_ai = no
     }
-    location = event_target:roz_outland_main_black_hole@root
+    location = root.capital_scope
     option = {
         name = roz_shinku_evt.522.aa
         country_event = {
@@ -3637,6 +3677,7 @@ country_event = {
 
 #玩家消灭深渊据点
 #roz_abyss_fleet_marvelous
+# 作用域约定：fromfrom = 胜方舰队（移除效果期望 fleet 作用域），fromfromfrom = 被击沉的据点守卫舰队
 country_event = {
     id = roz_shinku_evt.569
     hide_window = yes
@@ -3657,8 +3698,10 @@ country_event = {
     }
     immediate = {
         fromfrom = {
+            # 先记录被拔除星系并清兴趣点，再清全局目标，否则兴趣点将永远找不到对应哨站位
+            solar_system? = { save_event_target_as = roz_abyss_outpost_target }
+            roz_abyss_fleet_outpost_remove_interest = yes
             roz_abyss_fleet_outpost_remove_effect_all = yes
-            solar_system = { save_event_target_as = roz_abyss_outpost_target }
         }
         country_event = { id = roz_shinku_evt.570 }
     }
@@ -4333,7 +4376,7 @@ ship_event = {   ##坏路线-蚍蜉撼树
     }
 }
 
-#进入高难模式后，清除所有的深渊舰队和深渊傀儡国家后触发
+
 country_event = {
     id = roz_shinku_evt.6321
     hide_window = yes
@@ -4364,6 +4407,7 @@ country_event = {   ##坏路线-希望的曙光
     }
 }
 
+#进入高难模式后，清除所有的深渊舰队和深渊傀儡国家后触发
 country_event = {   ##坏路线-击碎绝望
     id = roz_shinku_evt.633
     title = roz_shinku_evt.633.title

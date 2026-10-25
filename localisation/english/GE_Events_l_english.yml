@@ -592,3 +592,5 @@ ge_communication.201.zz.response:0 "§MAs you wish.§!\n\n\n§BNew ascensions we
  roz_start.7777.civic_restore:0 "Restore Civics"
  roz_start.7777.civic_restore.ct:0 "Forcibly removes and re-adds the ascension civics, fixing cases where the game itself wiped them out."
  roz_start.7777.civic_restore.fail:0 "§RUnavailable:§! Requires: Suigintou acquired, ascension perk ap_ge_2, zero-point reactor technology and the ge_ap2_complate flag, and neither Celestial Military nor Time Honored civics currently active."
+ roz_start.7777.mp_tech.fail:0 "§RUnavailable:§! Requires: Suigintou acquired, Void Reactor technology acquired, and playing in multiplayer."
+ roz_start.7777.site_star.fail:0 "§RUnavailable:§! Requires: Suigintou's archaeological site has spawned, and you are not nomadic, have not acquired Suigintou, have not used this feature, and do not yet control the relic system."

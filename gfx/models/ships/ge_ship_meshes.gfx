@@ -56,10 +56,10 @@ objectTypes = {
 			shader = "PdxMeshShip"
 		}
 
-		# animation = { id = "idle"		type = "necroid_01_colossus_idle_animation" }
-		# animation = { id = "open"		type = "necroid_01_colossus_idle_animation" }
-		# animation = { id = "opening"	type = "necroid_01_colossus_idle_animation" }
-		# animation = { id = "closing"	type = "necroid_01_colossus_idle_animation" }
+		animation = { id = "idle"		type = "necroid_01_colossus_idle_animation" }
+		animation = { id = "open"		type = "necroid_01_colossus_open_animation" }
+		animation = { id = "opening"	type = "necroid_01_colossus_opening_animation" }
+		animation = { id = "closing"	type = "necroid_01_colossus_closing_animation" }
 
 	}
 
@@ -80,5 +80,4 @@ objectTypes = {
 		animation = { id = "idle"		type = "ge_gungnir_main_idle_animation" }
 
 	}
-
 }

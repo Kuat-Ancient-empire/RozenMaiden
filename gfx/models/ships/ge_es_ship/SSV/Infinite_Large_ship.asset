@@ -11,6 +11,7 @@ entity = {
 		start_event = { trigger_once = yes sound = { soundeffect = "amb_titan_ship_hum_03" } }
 	
 	}
+	state = { name = "working" animation = "idle" }
 	state = { name = "moving" animation = "idle"
 		event =  { trigger_once = yes sound = { soundeffect = "moving_out_titan" } }
 	}

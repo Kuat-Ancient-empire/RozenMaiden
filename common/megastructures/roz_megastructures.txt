@@ -130,8 +130,17 @@ roz_mega_information_remodeler_base = {
         }
     }
     possible = {
-        hidden_trigger = {
-            exists = starbase
+        #游牧帝国：复用原版 megastructures/system_ownership_or_waystation_check 判定「航路上的己方2级驿站」
+        if = {
+            limit = {
+                from = { is_nomadic = yes }
+            }
+            inline_script = megastructures/system_ownership_or_waystation_check
+        }
+        else = {
+            hidden_trigger = {
+                exists = starbase
+            }
         }
     }
     placement_rules = {
@@ -163,8 +172,11 @@ roz_mega_information_remodeler_base = {
                 }
             }
 		}
-        space_owner = {
-            is_ai = no
+        #游牧帝国没有星系主权：无主权星系（仅己方驿站）也允许布设
+        NOT = {
+            space_owner = {
+                is_ai = yes
+            }
         }
 	}
     potential = {

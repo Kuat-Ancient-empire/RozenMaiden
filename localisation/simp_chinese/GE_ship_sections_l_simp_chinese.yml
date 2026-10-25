@@ -166,6 +166,7 @@ gev_platform_DESC:0 "防御平台将保持静止并向射程内的任何敌人�
 
 ###arkship
  roz_ultra_arkship_tier_X:"§_远航星§!"
+roz_ultra_arkship_tier_X_cap: "超级方舟"
  roz_ultra_arkship_tier_X_DESC:""
 roz_ultra_arkship_tier_X_plural:""
  roz_ultra_arkship_tier_X_template:"浮雨聚合"
