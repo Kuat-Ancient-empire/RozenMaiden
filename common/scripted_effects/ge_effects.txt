@@ -4818,7 +4818,7 @@ roz_teaparty_loop_random = { #root = player country
 }
 
 
-roz_leader_change_skin_remove_all_flag_effect = {
+roz_leader_change_skin_set_flag_effect = {
 	remove_country_flag = roz_$who$_portrait_change_$portrait$_default
 	remove_country_flag = roz_$who$_portrait_change_$portrait$_red
 	remove_country_flag = roz_$who$_portrait_change_$portrait$_1
@@ -4843,13 +4843,6 @@ roz_leader_change_skin_remove_all_flag_effect = {
 	remove_country_flag = roz_$who$_portrait_change_$portrait$_sp1
 	remove_country_flag = roz_$who$_portrait_change_$portrait$_sp2
 	remove_country_flag = roz_$who$_portrait_change_$portrait$_20th
-}
-
-roz_leader_change_skin_set_flag_effect = {
-	roz_leader_change_skin_remove_all_flag_effect = {
-		who = $who$
-		portrait = $portrait$
-	}
 	set_country_flag = $flag$_$portrait_key$
 	every_owned_leader = {
 		limit = {
@@ -4860,10 +4853,30 @@ roz_leader_change_skin_set_flag_effect = {
 }
 
 roz_leader_change_skin_flag_locate_effect = {
-	roz_leader_change_skin_remove_all_flag_effect = {
-		who = $who$
-		portrait = $portrait$
-	}
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_default
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_red
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_1
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_2
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_3
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_4
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_5
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_6
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_61
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_7
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_8
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_9
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_10
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_11
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_12
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_13
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_14
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_15
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_20
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_21
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_22
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_sp1
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_sp2
+	remove_country_flag = roz_$who$_portrait_change_$portrait$_20th
 	set_country_flag = $flag$_$portrait_key$
 	every_owned_leader = {
 		limit = {

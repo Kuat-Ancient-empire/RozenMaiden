@@ -64,7 +64,7 @@ message_type = {
     ping = "ping_notification_yellow"
 
     default_toast = no
-    auto_opens = others
+    #auto_opens = others
     category = cosmic_storm
 }
 

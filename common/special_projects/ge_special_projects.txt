@@ -1143,6 +1143,7 @@ special_project = {
 			is_ai = no
 		}
 	}
+	event_scope = country_event
 	on_start = {
 		
 	}
@@ -1153,7 +1154,6 @@ special_project = {
 	event_chain = roz_shoujonotsukurikata_chain
 	picture = GFX_evt_roz_junn_phone_1
 	icon = gfx/interface/icons/situation_log/situation_log_society.dds
-	event_scope = country_event
 	on_success = {
 		country_event = {
 			id = roz_shinku_evt.4021

@@ -3086,7 +3086,7 @@ roz_abyss_fleet_invision_action_on_entering_system = {
 	queue_actions = {
 		repeat = {
 			while = {
-				id = roz_abyss_crisis_fleet_action_standard_trigger.2
+				id = roz_abyss_crisis_fleet_action_standard_trigger.4
 				exists = solar_system
 				solar_system? = {
 					any_system_planet = {
@@ -3383,7 +3383,10 @@ roz_abyss_fleet_create_marvelous = {
 						distance = 45
 						angle = random
 					}
-					add_modifier = roz_abyss_marvelous_fleet_modifier
+					add_modifier = {
+						modifier = roz_abyss_marvelous_fleet_modifier
+						days = -1
+					}
 					roz_abyss_leader_assign = yes
 					roz_unholy_invision_difficult_modifier_add_effect = yes
 				}

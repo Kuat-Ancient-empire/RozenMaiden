@@ -64,7 +64,7 @@
 #
 #
 #	}
-#	potential_crossbreeding_chance = 0
+#	#potential_crossbreeding_chance = 0   #4.5 版本已移除该修正符
 #	ai_weight = {   #AI的建造权重
 #        weight = 0
 #        modifier = {
@@ -143,7 +143,7 @@ trait_cor_dragon_totem = {
 		planet_stability_add = 10
 
 	}
-	potential_crossbreeding_chance = 0
+	#potential_crossbreeding_chance = 0   #4.5 版本已移除该修正符
 	ai_weight = {   #AI的建造权重
         weight = 0  
         modifier = {    
@@ -213,7 +213,7 @@ trait_cor_dragon_totem = {
 #		ship_weapon_damage = 0.15
 #		ship_fire_rate_mult = -0.30
 #	}
-#	potential_crossbreeding_chance = 0
+#	#potential_crossbreeding_chance = 0   #4.5 版本已移除该修正符
 #	ai_weight = {   #AI的建造权重
 #        weight = 0
 #        modifier = {
@@ -285,7 +285,7 @@ trait_cor_ingenios = {
 		planet_jobs_alloys_produces_mult = 0.10
 		#megastructure_build_speed_mult = 0.25
 	}
-	potential_crossbreeding_chance = 0
+	#potential_crossbreeding_chance = 0   #4.5 版本已移除该修正符
 	ai_weight = {   #AI的建造权重
         weight = 0  
         modifier = {    
@@ -353,7 +353,7 @@ trait_cor_ingenios = {
 #		all_technology_research_speed = 0.10
 #	}
 #
-#	potential_crossbreeding_chance = 0
+#	#potential_crossbreeding_chance = 0   #4.5 版本已移除该修正符
 #	ai_weight = {   #AI的建造权重
 #        weight = 0
 #        modifier = {

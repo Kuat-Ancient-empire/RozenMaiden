@@ -1,8 +1,8 @@
-﻿#深渊
+#深渊
 roz_abyss_faction = {
     category = roz_abyss_faction_category
     #randomized = no
-    should_name_home_system_planets = no
+    #should_name_home_system_planets = no
     ship_names = {
         generic = {
             roz_abyss_faction_ship_Abyssal_Rot_Sentinel

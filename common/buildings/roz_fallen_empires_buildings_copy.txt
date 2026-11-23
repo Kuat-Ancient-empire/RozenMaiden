@@ -1301,7 +1301,7 @@ building_roz_fe_mine_2 = {
 		}
 	}
 	planet_modifier = {
-		district_mining_max = @b4_max_districts_add
+		district_mining_max_add = @b4_max_districts_add
 	}
 	inline_script = {
 		script = jobs/miners_add
@@ -1570,7 +1570,7 @@ building_roz_fe_mine_2_ark = {
 		}
 	}
 	planet_modifier = {
-		district_mining_max = @b4_max_districts_add
+		district_mining_max_add = @b4_max_districts_add
 	}
 	inline_script = {
 		script = jobs/miners_add
@@ -2149,7 +2149,7 @@ building_roz_omnipotent_center = {
 		pop_bonus_workforce_mult = 0.25
 		planet_entertainers_upkeep_mult = -0.2
 		planet_biologists_minor_artifacts_produces_add = 0.15
-		district_mining_max = @b4_max_districts_add
+		district_mining_max_add = @b4_max_districts_add
 
 	}
 	inline_script = {

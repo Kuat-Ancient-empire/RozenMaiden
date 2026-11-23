@@ -295,7 +295,7 @@ roz_is_all_abyss_killed_except_madgod_system = {
 	# 	NOT = { has_star_flag = roz_outland_star }
 	# 	NOT = {
 	# 		any_fleet_in_system = {
-	# 			is_owned_by = event_target:roz_madgod_force_country@$scope$
+	# 			is_owned_by = event_target:roz_madgod_force_country@scope
 	# 			has_fleet_flag = roz_abyss_fleet
 	# 			NOT = { has_fleet_flag = roz_abyss_fleet_madgod_boss }
 	# 		}
@@ -310,7 +310,7 @@ roz_is_all_abyss_killed_except_madgod_system = {
 	# 	any_galaxy_fleet = {
 	# 		OR = {
 	# 			has_fleet_flag = roz_abyss_fleet
-	# 			is_owned_by = event_target:roz_madgod_force_country@$scope$
+	# 			is_owned_by = event_target:roz_madgod_force_country@scope
 	# 		}
 	# 		NOT = { solar_system? = { has_star_flag = roz_outland_system } }
 	# 		NOT = { has_fleet_flag = roz_abyss_fleet_madgod_boss }

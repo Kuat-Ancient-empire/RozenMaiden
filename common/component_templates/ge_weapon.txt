@@ -313,7 +313,7 @@ weapon_component_template = {
 	prerequisites = { "tech_ge_t_beam" }
 	component_set = ROZ_ARK_T_BEAM
 	potential = {
-		is_arkship_starbase = yes
+		is_ship_size = roz_ultra_arkship_tier_X
 	}
 
 	on_hit = {

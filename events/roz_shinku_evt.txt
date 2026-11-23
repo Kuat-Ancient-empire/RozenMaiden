@@ -5596,7 +5596,7 @@ country_event = {
                 portrait = roz_hinaichigo
                 flag = roz_hinaichigo_portrait_change
                 leader_flag = roz_hinaichigo_flag
-                portrait_key = roz_hinaichigo_3
+                portrait_key = roz_hinaichigo_03
             }
         }
     }

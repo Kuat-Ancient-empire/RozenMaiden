@@ -877,73 +877,73 @@ country_event = { #控制台effect测试区
 
 		#effect = {every_country = { limit = { is_hostile = yes } every_controlled_fleet = { destroy_fleet = this } }}
 
-		effect = { give_technology = { tech = tech_fe_affluence_1 }
-		give_technology = { tech = tech_fe_affluence_2 }
-		give_technology = { tech = tech_fe_nourishment_1 }
+		# effect = { give_technology = { tech = tech_fe_affluence_1 }
+		# give_technology = { tech = tech_fe_affluence_2 }
+		# give_technology = { tech = tech_fe_nourishment_1 }
 
-		give_technology = { tech = tech_fe_fabricator_1 }
+		# give_technology = { tech = tech_fe_fabricator_1 }
 
-		give_technology = { tech = tech_fe_singularity_1 }
+		# give_technology = { tech = tech_fe_singularity_1 }
 
-		give_technology = { tech = tech_fe_forge_1 }
+		# give_technology = { tech = tech_fe_forge_1 }
 
-		give_technology = { tech = tech_fe_dome_1 }
+		# give_technology = { tech = tech_fe_dome_1 }
 
-		give_technology = { tech = tech_fe_fortress_1 }
+		# give_technology = { tech = tech_fe_fortress_1 }
 
-		give_technology = { tech = tech_fe_administration_1 }
+		# give_technology = { tech = tech_fe_administration_1 }
 
-		give_technology = { tech = tech_fe_assembly_1 }
+		# give_technology = { tech = tech_fe_assembly_1 }
 
-		give_technology = { tech = tech_fe_clinic_1 }
+		# give_technology = { tech = tech_fe_clinic_1 }
 
-		give_technology = { tech = tech_fe_market_1 }
+		# give_technology = { tech = tech_fe_market_1 }
 
-		give_technology = { tech = tech_fe_silo_1 }
+		# give_technology = { tech = tech_fe_silo_1 }
 
-		give_technology = { tech = tech_fe_entertainment_1 }
+		# give_technology = { tech = tech_fe_entertainment_1 }
 
-		give_technology = { tech = tech_fe_lab_1 }
+		# give_technology = { tech = tech_fe_lab_1 }
 
-		give_technology = { tech = tech_fe_mine_1 }
+		# give_technology = { tech = tech_fe_mine_1 }
 
-		give_technology = { tech = tech_fe_affluence_1 }
-		give_technology = { tech = tech_fe_affluence_2 }
-		give_technology = { tech = tech_fe_nourishment_2 }
+		# give_technology = { tech = tech_fe_affluence_1 }
+		# give_technology = { tech = tech_fe_affluence_2 }
+		# give_technology = { tech = tech_fe_nourishment_2 }
 
-		give_technology = { tech = tech_fe_fabricator_2 }
+		# give_technology = { tech = tech_fe_fabricator_2 }
 		
-		give_technology = { tech = tech_fe_singularity_2 }
+		# give_technology = { tech = tech_fe_singularity_2 }
 		
-		give_technology = { tech = tech_fe_forge_2 }
+		# give_technology = { tech = tech_fe_forge_2 }
 		
-		give_technology = { tech = tech_fe_dome_2 }
+		# give_technology = { tech = tech_fe_dome_2 }
 		
-		give_technology = { tech = tech_fe_fortress_2 }
+		# give_technology = { tech = tech_fe_fortress_2 }
 		
-		give_technology = { tech = tech_fe_administration_2 }
+		# give_technology = { tech = tech_fe_administration_2 }
 		
-		give_technology = { tech = tech_fe_assembly_2 }
+		# give_technology = { tech = tech_fe_assembly_2 }
 		
-		give_technology = { tech = tech_fe_clinic_2 }
+		# give_technology = { tech = tech_fe_clinic_2 }
 		
-		give_technology = { tech = tech_fe_market_2 }
+		# give_technology = { tech = tech_fe_market_2 }
 		
-		give_technology = { tech = tech_fe_silo_2 }
+		# give_technology = { tech = tech_fe_silo_2 }
 		
-		give_technology = { tech = tech_fe_entertainment_2 }
+		# give_technology = { tech = tech_fe_entertainment_2 }
 		
-		give_technology = { tech = tech_fe_lab_2 }
+		# give_technology = { tech = tech_fe_lab_2 }
 		
-		give_technology = { tech = tech_fe_mine_2 }
+		# give_technology = { tech = tech_fe_mine_2 }
 
-		give_technology = { tech = tech_mineral_purification_1 }
+		# give_technology = { tech = tech_mineral_purification_1 }
 
-		give_technology = { tech = tech_food_processing_1 }
-			give_technology = { tech_fe_security_1 }
-			give_technology = { tech_fe_security_2 }
+		# give_technology = { tech = tech_food_processing_1 }
+		# 	give_technology = { tech_fe_security_1 }
+		# 	give_technology = { tech_fe_security_2 }
 	
-		}
+		# }
 
 		#effect every_system = {remove_star_flag = roz_abyss_fleet_outpost_system}
 		#effect every_owned_ship = {roz_ship_disable_protect_effect = yes}
@@ -1283,7 +1283,6 @@ country_event = { #控制台effect测试区
 
 
 		
-	}
 }
 
 

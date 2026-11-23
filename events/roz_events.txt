@@ -1261,7 +1261,6 @@ country_event = {
 			limit = {
 				is_being_purged = no
 				is_sapient = yes
-				is_enslaved = no
 			}
 			change_species_characteristics = {
 				add_trait = trait_cor_dragon_totem
