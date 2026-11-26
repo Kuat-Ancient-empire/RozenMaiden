@@ -63,6 +63,7 @@ country_event = {
 			}
 			effect = {
 				save_global_event_target_as = roz_suigintou_global_country@root
+				set_country_flag = roz_suigintou_cache_country
 			}
 		}
 		last_created_country = {

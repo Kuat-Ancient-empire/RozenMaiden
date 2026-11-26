@@ -19,6 +19,7 @@ weapon_component_template = {
 			ge_gravity_burst_on_hit_effect = yes
 		}
 	}
+	military_power_multiplier = 0.5
 	ai_tags = { weapon_role_artillery artillery artillery_stealth energy_torpedoes energy_torpedoes_stealth  }
 	ai_tag_weight = 0
 	resources = {
@@ -73,6 +74,7 @@ weapon_component_template = {
 #
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_PD"
 	size = point_defence
 	##entity = "turret_point_defence_#entity"
@@ -137,6 +139,7 @@ weapon_component_template = {
 ###ge_xl_beam##
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_XL_BEAM"
 	size = extra_large
 	type = instant
@@ -211,6 +214,7 @@ weapon_component_template = {
 ##T_beam
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_T_BEAM"
 	size = titanic
 	type = instant
@@ -284,6 +288,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "ROZ_ARK_T_BEAM"
 	size = titanic
 	type = instant
@@ -359,6 +364,7 @@ weapon_component_template = {
 ###ge_l_laser_cannon
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_SMALL_LASER_CANNON"
 	size = small
 	#entity = "small_laser_gun_#entity"
@@ -420,6 +426,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_MEDIUM_LASER_CANNON"
 	size = medium
 	#entity = "medium_laser_gun_#entity"
@@ -482,6 +489,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_LARGE_LASER_CANNON"
 	size = large
 	#entity = "large_laser_gun_#entity"
@@ -545,6 +553,7 @@ weapon_component_template = {
 ##ge_laser_gun
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_SMALL_KINETIC_GUN"
 	size = small
 	#entity = "small_kinetic_gun_#entity"
@@ -605,6 +614,7 @@ weapon_component_template = {
 	}
 }
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_MEDIUM_KINETIC_GUN"
 	size = medium
 	#entity = "medium_kinetic_gun_#entity"
@@ -666,6 +676,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_LARGE_KINETIC_GUN"
 	size = large
 	#entity = "large_kinetic_gun_#entity"
@@ -726,6 +737,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_bhmissile"
 	size = torpedo			
 	type = missile		
@@ -785,6 +797,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_wtorpedo"
 	size = torpedo			
 	type = missile		
@@ -850,6 +863,7 @@ weapon_component_template = {
 }
 
 strike_craft_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_strike_craft_fighter"		
 	size = LARGE
 	icon = GFX_ge_strike_craft_fighter
@@ -923,6 +937,7 @@ strike_craft_component_template = {
 }
 
 strike_craft_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_strike_craft_bomber"		
 	size = LARGE							
 	icon = GFX_ge_strike_craft_bomber
@@ -994,6 +1009,7 @@ strike_craft_component_template = {
 }
 
 strike_craft_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_strike_craft_xuefeng"		
 	size = LARGE							
 	icon = GFX_ge_strike_craft_xuefeng
@@ -1066,6 +1082,7 @@ strike_craft_component_template = {
 
 #W slots
 weapon_component_template = { #死亡流星
+	military_power_multiplier = 0.5
 	key = "GE_PLANET_KILLER_Crasher"
 	#entity = "invisible_turret_#entity"
 	size = planet_killer
@@ -1101,6 +1118,7 @@ weapon_component_template = { #死亡流星
 }
 
 weapon_component_template = { # World Cracker
+	military_power_multiplier = 0.5
 	key = "GE_PLANET_KILLER_CRACKER"
 	size = planet_killer
 	type = planet_killer
@@ -1123,6 +1141,7 @@ weapon_component_template = { # World Cracker
 }
 
 weapon_component_template = { # Pacifier
+	military_power_multiplier = 0.5
 	key = "GE_PLANET_KILLER_SHIELDER"
 	size = planet_killer
 	type = planet_killer
@@ -1149,6 +1168,7 @@ weapon_component_template = { # Pacifier
 }
 
 weapon_component_template = { # Neutron Beam
+	military_power_multiplier = 0.5
 	key = "GE_PLANET_KILLER_NEUTRON"
 	size = planet_killer
 	type = planet_killer
@@ -1175,6 +1195,7 @@ weapon_component_template = { # Neutron Beam
 }
 
 weapon_component_template = { # God Ray
+	military_power_multiplier = 0.5
 	key = "GE_PLANET_KILLER_GODRAY"
 	size = planet_killer
 	type = planet_killer
@@ -1201,6 +1222,7 @@ weapon_component_template = { # God Ray
 }
 
 weapon_component_template = { # Nanobot Assimilation
+	military_power_multiplier = 0.5
 	key = "GE_PLANET_KILLER_NANOBOTS"
 	size = planet_killer
 	type = planet_killer
@@ -1227,6 +1249,7 @@ weapon_component_template = { # Nanobot Assimilation
 }
 
 weapon_component_template = { # Deluge
+	military_power_multiplier = 0.5
 	key = "GE_PLANET_KILLER_DELUGE"
 	size = planet_killer
 	type = planet_killer
@@ -1251,6 +1274,7 @@ weapon_component_template = { # Deluge
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_PLANET_KILLER_TOXIFIER"
 	size = planet_killer
 	type = planet_killer
@@ -1267,6 +1291,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = { # Archaeo Devolving Beam
+	military_power_multiplier = 0.5
 	key = "GE_PLANET_KILLER_DEVOLUTION"
 	size = planet_killer
 	type = planet_killer
@@ -1301,6 +1326,7 @@ weapon_component_template = { # Archaeo Devolving Beam
 ###########################################################################
 ############################################################################
 weapon_component_template = { #deployer
+	military_power_multiplier = 0.5
 	key = "roz_juggernaut_wanxiang_deployer"
 	#entity = "invisible_turret_#entity"
 	size = planet_killer

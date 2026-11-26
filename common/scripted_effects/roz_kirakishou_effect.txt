@@ -1,5 +1,7 @@
 ####雪华绮晶职业切换
 create_roz_kirakishou_governor = {
+	if = {
+		limit = { is_roz_kirakishou_leader_active = yes }
     ###雪华绮晶-做总督
     optimize_memory
     set_country_flag = roz_kirakishou_governor_active
@@ -104,6 +106,7 @@ create_roz_kirakishou_governor = {
     #}
     roz_leader_change_skin_reset_kirakishou_effect = yes
     remove_country_flag = roz_kirakishou_admiral_active
+	}
 }
 
 
@@ -111,6 +114,8 @@ create_roz_kirakishou_governor = {
 
 ####指挥官
 create_roz_kirakishou_admiral = {
+	if = {
+		limit = { is_roz_kirakishou_leader_active = yes }
     ###雪华绮晶-做指挥官
     optimize_memory
     set_country_flag = roz_kirakishou_admiral_active
@@ -209,6 +214,7 @@ create_roz_kirakishou_admiral = {
     #}
     roz_leader_change_skin_reset_kirakishou_effect = yes
     remove_country_flag = roz_kirakishou_governor_active
+	}
 }
 
 
@@ -526,6 +532,7 @@ roz_leader_change_skin_reset_kirakishou_effect = {
 roz_krks_commander_backup = {
     if = {
         limit = {
+            is_roz_kirakishou_leader_active = yes
             event_target:roz_leader_kirakishou_global_target@root? = {
                 leader_class = commander
                 has_leader_flag = roz_kirakishou_flag
@@ -569,6 +576,7 @@ roz_krks_commander_backup = {
 roz_krks_official_backup = {
     if = {
         limit = {
+            is_roz_kirakishou_leader_active = yes
             event_target:roz_leader_kirakishou_global_target@root? = {
                 leader_class = official
                 has_leader_flag = roz_kirakishou_flag

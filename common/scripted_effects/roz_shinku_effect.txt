@@ -653,6 +653,8 @@ roz_shinku_leader_initiate = {
 }
 ###真红-切换科学家职位
 roz_shinku_leader_type_switch_scientist = {
+	if = {
+		limit = { is_roz_shinku_leader_active = yes }
 	optimize_memory
 	set_country_flag = roz_shinku_scientist_active
 	#若当前真红职位为指挥官
@@ -771,9 +773,12 @@ roz_shinku_leader_type_switch_scientist = {
 			leader_type = scientist
 		}
 	}
+	}
 }
 ###真红-切换指挥官职位
 roz_shinku_leader_type_switch_commander = {
+	if = {
+		limit = { is_roz_shinku_leader_active = yes }
 	optimize_memory
 	set_country_flag = roz_shinku_commander_active
 	#若当前真红职位为科学家
@@ -899,9 +904,12 @@ roz_shinku_leader_type_switch_commander = {
 
 		}
 	}
+	}
 }
 ###真红-切换行政官职位
 roz_shinku_leader_type_switch_official = {
+	if = {
+		limit = { is_roz_shinku_leader_active = yes }
 	optimize_memory
 	set_country_flag = roz_shinku_official_active
 	#若当前真红职位为科学家
@@ -1017,12 +1025,14 @@ roz_shinku_leader_type_switch_official = {
 			leader_type = official
 		}
 	}
+	}
 }
 
 ###真红月检备份（或者说是更新备份）
 roz_shinku_leader_backup = {
     if = {	#指挥官备份
         limit = {
+            is_roz_shinku_leader_active = yes
             event_target:roz_leader_shinku_global_target@root? = {
                 leader_class = commander
             }
@@ -1053,7 +1063,7 @@ roz_shinku_leader_backup = {
     }
 	if = {	#科学家备份
         limit = {
-			exists = event_target:roz_leader_shinku_global_target@root
+            is_roz_shinku_leader_active = yes
             event_target:roz_leader_shinku_global_target@root? = {
                 leader_class = scientist
             }
@@ -1084,6 +1094,7 @@ roz_shinku_leader_backup = {
     }
 	if = {	#行政官备份
         limit = {
+            is_roz_shinku_leader_active = yes
             event_target:roz_leader_shinku_global_target@root? = {
                 leader_class = official
             }
@@ -1438,6 +1449,8 @@ roz_hinaichigo_leader_initiate = {
 }
 ###雏莓-切换指挥官职位
 roz_hinaichigo_leader_type_switch_commander = {
+	if = {
+		limit = { is_roz_hinaichigo_leader_active = yes }
 	optimize_memory
 	set_country_flag = roz_hinaichigo_commander_active
 	#若当前雏莓职位为行政官
@@ -1497,9 +1510,12 @@ roz_hinaichigo_leader_type_switch_commander = {
 		leader_sc = chumei
 		leader_type = commander
 	}
+	}
 }
 ###雏莓-切换行政官职位
 roz_hinaichigo_leader_type_switch_official = {
+	if = {
+		limit = { is_roz_hinaichigo_leader_active = yes }
 	optimize_memory
 	set_country_flag = roz_hinaichigo_official_active
 	#若当前雏莓职位为指挥官
@@ -1556,6 +1572,7 @@ roz_hinaichigo_leader_type_switch_official = {
 			leader_sc = chumei
 			leader_type = official
 		}
+	}
 	}
 }
 

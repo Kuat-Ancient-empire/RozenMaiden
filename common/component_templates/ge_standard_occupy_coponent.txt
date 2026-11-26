@@ -48,6 +48,7 @@
 
 #normal
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_flagship_slot"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -73,6 +74,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_flagship_slot1"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -88,6 +90,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_flagship_slot2"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -103,6 +106,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_flagship_slot3"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -118,6 +122,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_flagship_slot4"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -133,6 +138,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_flagship_slot5"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -148,6 +154,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_flagship_slot6"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -163,6 +170,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_flagship_slot7"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -178,6 +186,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_flagship_slot8"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -196,6 +205,7 @@ utility_component_template = {
 
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_combat_computers"
 	size = small
 	icon = "GFX_ship_part_empty_ftl_drive"
@@ -213,6 +223,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_power_core"
 	size = small
 	icon = "GFX_ship_part_empty_ftl_drive"
@@ -229,6 +240,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_ftl_components"
 	size = small
 	icon = "GFX_ship_part_empty_ftl_drive"
@@ -247,6 +259,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_thruster_components"
 	size = small
 	icon = "GFX_ship_part_empty_ftl_drive"
@@ -263,6 +276,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_wx_slot"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -278,6 +292,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_wx_slot1"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -293,6 +308,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_wx_slot2"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -308,6 +324,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_wx_slot3"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -323,6 +340,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_wx_slot4"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -338,6 +356,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_wx_slot5"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -353,6 +372,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_wx_slot6"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -368,6 +388,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_wx_slot7"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1
@@ -383,6 +404,7 @@ utility_component_template = {
 	ai_weight = { weight = 0 }
 }
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_default_roz_wx_slot8"
 	icon = GFX_ship_part_empty_ftl_drive
 	icon_frame = 1

@@ -1623,7 +1623,7 @@ country_event = {
         is_ai = no
     }
     immediate = {
-        remove_country_flag = unholy_invasion_defend_proj_aggressive
+        remove_country_flag = roz_unholy_invasion_defend_proj_aggressive
         remove_country_flag = ge_sgt_busy
         remove_country_flag = ge_nfield_diplomacy_activated
         event_target:roz_leader_kirakishou_global_target@root? = {
@@ -1684,7 +1684,7 @@ country_event = {
         is_ai = no
     }
     immediate = {
-        remove_country_flag = unholy_invasion_defend_proj_aggressive
+        remove_country_flag = roz_unholy_invasion_defend_proj_aggressive
         remove_country_flag = ge_sgt_busy
         remove_country_flag = ge_nfield_diplomacy_activated
         owner = {
@@ -4746,6 +4746,7 @@ country_event = {
             }
             effect = {
                 save_global_event_target_as = roz_shinku_global_country@root
+                set_country_flag = roz_shinku_cache_country
             }
         }
         last_created_country = {

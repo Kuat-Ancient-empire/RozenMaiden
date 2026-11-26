@@ -138,6 +138,7 @@ country_event = {
             }
             effect = {
                 save_global_event_target_as = roz_kirakishou_global_country@root
+                set_country_flag = roz_kirakishou_cache_country
             }
         }
         last_created_country = {

@@ -49,6 +49,7 @@ VOP_on_monthly_pulse_country = {
 		roz_shinku_evt.567 #月检进攻舰队数量
 
 		ge_skills.70 #真红机制
+		roz_load_recovery.2	#月度领袖去重
 	}
 	random_events = {
 		6 = ge_event.3009	#致敬亚伦·布什内尔
@@ -221,6 +222,7 @@ on_leader_death = {
 on_single_player_save_game_load = {
 	events = {
 		#ge_event.3
+		roz_load_recovery.1	#读档后重建领袖切换机制的全局事件目标并自愈
 	}
 }
 

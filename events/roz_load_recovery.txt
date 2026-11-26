@@ -1,0 +1,36 @@
+namespace = roz_load_recovery
+
+# ============================================================
+# 读档完整性维护与自愈
+# 触发点：common/on_actions/ge_on_action.txt -> on_single_player_save_game_load
+# 内容：重建读档后丢失的全局事件目标（owner/活领袖/缓存国/备份）；
+#       活领袖缺失时从备份克隆，备份也缺失则初始化重建。
+# ============================================================
+country_event = {
+	id = roz_load_recovery.1
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+	}
+	immediate = {
+		roz_load_recovery_effect = yes
+	}
+}
+
+# ============================================================
+# 月度领袖去重
+# 触发点：common/on_actions/ge_on_action.txt -> VOP_on_monthly_pulse_country
+# 内容：固定保留 global_target，其余副本全杀。
+# ============================================================
+country_event = {
+	id = roz_load_recovery.2
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+	}
+	immediate = {
+		roz_dedup_effect = yes
+	}
+}

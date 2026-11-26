@@ -2,6 +2,7 @@
 #####################################实验级幽能武器/不可建造
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_vn_main_beam"
 	size = titanic
 	type = instant
@@ -76,6 +77,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_vn_secondary_beam"
 	size = extra_large
 	type = instant
@@ -145,6 +147,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_small_vn_laser"
 	size = small
 	entity = "small_laser_gun_entity"
@@ -203,6 +206,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_medium_vn_laser"
 	size = medium
 	entity = "medium_laser_gun_entity"
@@ -261,6 +265,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_large_vn_laser"
 	size = large
 	#entity = "large_laser_gun_entity"
@@ -321,6 +326,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_vn_torpedo"
 	size = torpedo
 	type = missile
@@ -383,6 +389,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_vn_pd"
 	size = point_defence
 	#entity = "turret_point_defence_entity"
@@ -458,6 +465,7 @@ weapon_component_template = {
 }
 
 strike_craft_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_vn_strike_craft_bomber"
 	size = LARGE
 	icon = GFX_ship_part_ge_vn_strike_craft_bomber
@@ -527,6 +535,7 @@ strike_craft_component_template = {
 ####aux
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_vn_shield"
 	size = large
 	icon = "GFX_ship_part_ge_vn_shield"
@@ -571,6 +580,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_vn_aux"
 	size = aux
 	icon = "GFX_ship_part_ge_vn_aux"
@@ -619,6 +629,7 @@ utility_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
 	key = "roz_iqt_gun"
 	size = large
 	entity = "iqt_tur_entity"

@@ -1,4 +1,5 @@
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_DEFAULT_REACTOR"
 	size = small
 	icon = GFX_ship_part_reactor_3
@@ -38,6 +39,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_DEFAULT_THRUSTER"
 	size = small
 	icon = GFX_ship_part_thruster_3
@@ -80,6 +82,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_COMBAT_COMPUTER_COLOSSUS_DEFAULT"
 	size = small
 	icon = GFX_ship_part_computer_default
@@ -130,6 +133,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_COMBAT_COMPUTER_LINE_DEFAULT"
 	size = small
 	icon = GFX_ship_part_computer_default
@@ -207,6 +211,7 @@ utility_component_template = {
 # }
 #reactor
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "CORVETTE_GE_REACTOR"
 	size = small
 	icon = "GFX_ship_part_ge_reactor"
@@ -282,6 +287,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "DESTROYER_GE_REACTOR"
 	size = small
 	icon = "GFX_ship_part_ge_reactor"
@@ -345,6 +351,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "CRUISER_GE_REACTOR"
 	size = small
 	icon = "GFX_ship_part_ge_reactor"
@@ -412,6 +419,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "BATTLESHIP_GE_REACTOR"
 	size = small
 	icon = "GFX_ship_part_ge_reactor"
@@ -488,6 +496,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "TITAN_GE_REACTOR"
 	size = small
 	icon = "GFX_ship_part_ge_reactor"
@@ -567,6 +576,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "COLOSSUS_GE_REACTOR"
 	size = small
 	icon = "GFX_ship_part_ge_reactor"
@@ -632,6 +642,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "PLATFORM_GE_REACTOR"
 	size = large
 	icon = "GFX_ship_part_ge_reactor"
@@ -685,6 +696,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ION_CANNON_GE_REACTOR"
 	size = small
 	icon = "GFX_ship_part_ge_reactor"
@@ -741,6 +753,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "STARBASE_GE_REACTOR"
 	size = large
 	icon = "GFX_ship_part_ge_reactor"
@@ -785,6 +798,7 @@ utility_component_template = {
 #armor
 #strong_force
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "SMALL_SF_ARMOR"
 	size = small
 	icon = "GFX_ship_part_ge_sf_armor"
@@ -827,6 +841,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "MEDIUM_SF_ARMOR"
 	size = medium
 	icon = "GFX_ship_part_ge_sf_armor"
@@ -869,6 +884,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "LARGE_SF_ARMOR"
 	size = large
 	icon = "GFX_ship_part_ge_sf_armor"
@@ -912,6 +928,7 @@ utility_component_template = {
 
 #shield
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "SMALL_G_SHIELD"
 	size = small
 	icon = "GFX_ship_part_ge_shield"
@@ -952,6 +969,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "MEDIUM_G_SHIELD"
 	size = medium
 	icon = "GFX_ship_part_ge_shield"
@@ -992,6 +1010,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "LARGE_G_SHIELD"
 	size = large
 	icon = "GFX_ship_part_ge_shield"
@@ -1033,6 +1052,7 @@ utility_component_template = {
 
 #ge_warp_drive
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_WARP_DRIVE"
 	size = small
 	icon = "GFX_ship_part_ge_warp_drive"
@@ -1079,6 +1099,7 @@ utility_component_template = {
 ###
 ##
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "CORVETTE_GE_THRUSTER"
 	size = small
 	icon = "GFX_ship_part_ge_thruster"
@@ -1145,6 +1166,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "DESTROYER_GE_THRUSTER"
 	size = small
 	icon = "GFX_ship_part_ge_thruster"
@@ -1204,6 +1226,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "CRUISER_GE_THRUSTER"
 	size = small
 	icon = "GFX_ship_part_ge_thruster"
@@ -1270,6 +1293,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "BATTLESHIP_GE_THRUSTER"
 	size = small
 	icon = "GFX_ship_part_ge_thruster"
@@ -1338,6 +1362,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "TITAN_GE_THRUSTER"
 	size = small
 	icon = "GFX_ship_part_ge_thruster"
@@ -1403,6 +1428,7 @@ utility_component_template = {
 
 ##sensor
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_SENSOR"
 	size = medium
 	icon = "GFX_ship_part_ge_sensor"
@@ -1451,6 +1477,7 @@ utility_component_template = {
 ####
 ##
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_COMBAT_COMPUTER_SWARM"
 	size = small
 	icon = "GFX_ship_part_ge_swarm_computer"
@@ -1512,6 +1539,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_COMBAT_COMPUTER_PICKET"
 	size = small
 	icon = "GFX_ship_part_ge_picket_computer"
@@ -1578,6 +1606,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_COMBAT_COMPUTER_LINE"
 	size = small
 	icon = "GFX_ship_part_ge_line_computer"
@@ -1660,6 +1689,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_COMBAT_COMPUTER_ARTILLERY"
 	size = small
 	icon = "GFX_ship_part_ge_artillery_computer"
@@ -1750,6 +1780,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_COMBAT_COMPUTER_CARRIER"
 	size = small
 	icon = "GFX_ship_part_ge_carrier_computer"
@@ -1826,6 +1857,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_COMBAT_COMPUTER_PLATFORM"
 	size = small
 	icon = "GFX_ship_part_ge_platform_computer"
@@ -1893,6 +1925,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_COMBAT_COMPUTER_COLOSSUS"
 	size = small
 	icon = "GFX_ship_part_ge_default_computer"
@@ -2047,6 +2080,7 @@ utility_component_template = {
 # }
 ##L##
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_RDS_L"
 	size = aux
 	icon = "GFX_ship_part_reinforcement_defense_system"
@@ -2108,6 +2142,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_RDS_Cloak"
 	size = aux
 	icon = "GFX_ship_part_reinforcement_defense_system_2"
@@ -2160,6 +2195,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "GE_CB_L"
 	size = aux
 	icon = "GFX_ship_part_ge_chaos_booster"
@@ -2220,6 +2256,7 @@ utility_component_template = {
 #泰坦光环
 ###########
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_titian_A"
 	size = aux
 	icon = GFX_ge_shippart_titian_A
@@ -2342,6 +2379,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_titian_B"
 	size = aux
 	icon = "GFX_ge_shippart_titian_B"
@@ -2442,6 +2480,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_titian_C"
 	size = aux
 	icon = "GFX_ge_shippart_titian_C"
@@ -2556,6 +2595,7 @@ utility_component_template = {
 ###Flagship
 #################################
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_Flagship_B"
 	size = aux
 	icon = "GFX_ge_shippart_titian_B"
@@ -2655,6 +2695,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_Flagship_C"
 	size = aux
 	icon = "GFX_ge_shippart_titian_C"
@@ -2768,6 +2809,7 @@ utility_component_template = {
 ###The World###
 #################################
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_time_freeze"
 	size = aux
 	icon = "GFX_ge_time_freeze"
@@ -2814,6 +2856,7 @@ utility_component_template = {
 ################止戈立场（RA3COR）
 #################################
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_peace_field"
 	size = aux
 	icon = "GFX_ge_zhigelichang"
@@ -2916,6 +2959,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "ge_shippart_peace_field_2"
 	size = aux
 	icon = "GFX_ge_zhigelichang"
@@ -3018,6 +3062,7 @@ utility_component_template = {
 ######就要在这里发电！
 ###########################
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = ge_shippart_hyper_generator
 	size = aux
 	icon = GFX_ge_shippart_hyper_generator
@@ -3093,6 +3138,7 @@ utility_component_template = {
 
 ##############################################################
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "roz_shippart_wx_aura_1"
 	size = aux
 	icon = GFX_ship_part_roz_wx_aura_1
@@ -3152,6 +3198,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "roz_shippart_wx_aura_2"
 	size = aux
 	icon = GFX_ship_part_roz_wx_aura_2
@@ -3211,6 +3258,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "roz_shippart_wx_aura_3"
 	size = aux
 	icon = GFX_ship_part_roz_wx_aura_3

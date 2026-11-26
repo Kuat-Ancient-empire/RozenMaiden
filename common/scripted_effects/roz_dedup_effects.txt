@@ -1,0 +1,184 @@
+###########################################
+### 领袖去重：固定保留 global_target，其余副本全杀
+### scope = country（玩家）
+### 由 roz_load_recovery.1（VOP_on_monthly_pulse_country）每月调用
+### 识别副本：对应 leader flag 或象征特质（防 clone 丢 flag 的副本漏网）
+### 规则：global_target 不存在或已非玩家拥有时，先用 flag 重新定位，再杀其余
+###########################################
+
+# ============ 水银灯 ============
+roz_dedup_suigintou_effect = {
+	# 1a. global_target 丢失 → 用 flag 重新定位
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_leader_suigintou_global_target@root }
+			any_owned_leader = { has_leader_flag = roz_suigintou_flag }
+		}
+		random_owned_leader = {
+			limit = { has_leader_flag = roz_suigintou_flag }
+			save_global_event_target_as = roz_leader_suigintou_global_target@root
+		}
+	}
+	# 1b. global_target 指向了非玩家拥有的领袖（如缓存国备份）→ 重新定位
+	else_if = {
+		limit = {
+			exists = event_target:roz_leader_suigintou_global_target@root
+			any_owned_leader = { has_leader_flag = roz_suigintou_flag }
+			NOT = { any_owned_leader = { is_same_value = event_target:roz_leader_suigintou_global_target@root } }
+		}
+		random_owned_leader = {
+			limit = { has_leader_flag = roz_suigintou_flag }
+			save_global_event_target_as = roz_leader_suigintou_global_target@root
+		}
+	}
+	# 2. 留 global_target，杀其余带 flag 或象征特质的副本
+	if = {
+		limit = { exists = event_target:roz_leader_suigintou_global_target@root }
+		every_owned_leader = {
+			limit = {
+				OR = {
+					has_leader_flag = roz_suigintou_flag
+					has_trait = leader_trait_ge_mercury_lamp
+					has_trait = leader_trait_ge_mercury_lamp_scientist
+				}
+				NOT = { is_same_value = event_target:roz_leader_suigintou_global_target@root }
+			}
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+# ============ 真红 ============
+roz_dedup_shinku_effect = {
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_leader_shinku_global_target@root }
+			any_owned_leader = { has_leader_flag = roz_shinku_flag }
+		}
+		random_owned_leader = {
+			limit = { has_leader_flag = roz_shinku_flag }
+			save_global_event_target_as = roz_leader_shinku_global_target@root
+		}
+	}
+	else_if = {
+		limit = {
+			exists = event_target:roz_leader_shinku_global_target@root
+			any_owned_leader = { has_leader_flag = roz_shinku_flag }
+			NOT = { any_owned_leader = { is_same_value = event_target:roz_leader_shinku_global_target@root } }
+		}
+		random_owned_leader = {
+			limit = { has_leader_flag = roz_shinku_flag }
+			save_global_event_target_as = roz_leader_shinku_global_target@root
+		}
+	}
+	if = {
+		limit = { exists = event_target:roz_leader_shinku_global_target@root }
+		every_owned_leader = {
+			limit = {
+				OR = {
+					has_leader_flag = roz_shinku_flag
+					has_trait = leader_trait_roz_shinku_main
+				}
+				NOT = { is_same_value = event_target:roz_leader_shinku_global_target@root }
+			}
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+# ============ 雪华绮晶 ============
+roz_dedup_kirakishou_effect = {
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_leader_kirakishou_global_target@root }
+			any_owned_leader = { has_leader_flag = roz_kirakishou_flag }
+		}
+		random_owned_leader = {
+			limit = { has_leader_flag = roz_kirakishou_flag }
+			save_global_event_target_as = roz_leader_kirakishou_global_target@root
+		}
+	}
+	else_if = {
+		limit = {
+			exists = event_target:roz_leader_kirakishou_global_target@root
+			any_owned_leader = { has_leader_flag = roz_kirakishou_flag }
+			NOT = { any_owned_leader = { is_same_value = event_target:roz_leader_kirakishou_global_target@root } }
+		}
+		random_owned_leader = {
+			limit = { has_leader_flag = roz_kirakishou_flag }
+			save_global_event_target_as = roz_leader_kirakishou_global_target@root
+		}
+	}
+	if = {
+		limit = { exists = event_target:roz_leader_kirakishou_global_target@root }
+		every_owned_leader = {
+			limit = {
+				OR = {
+					has_leader_flag = roz_kirakishou_flag
+					has_trait = leader_trait_roz_kirakishou_main
+				}
+				NOT = { is_same_value = event_target:roz_leader_kirakishou_global_target@root }
+			}
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+# ============ 雏莓 ============
+roz_dedup_hinaichigo_effect = {
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_leader_hinaichigo_global_target@root }
+			any_owned_leader = { has_leader_flag = roz_hinaichigo_flag }
+		}
+		random_owned_leader = {
+			limit = { has_leader_flag = roz_hinaichigo_flag }
+			save_global_event_target_as = roz_leader_hinaichigo_global_target@root
+		}
+	}
+	else_if = {
+		limit = {
+			exists = event_target:roz_leader_hinaichigo_global_target@root
+			any_owned_leader = { has_leader_flag = roz_hinaichigo_flag }
+			NOT = { any_owned_leader = { is_same_value = event_target:roz_leader_hinaichigo_global_target@root } }
+		}
+		random_owned_leader = {
+			limit = { has_leader_flag = roz_hinaichigo_flag }
+			save_global_event_target_as = roz_leader_hinaichigo_global_target@root
+		}
+	}
+	if = {
+		limit = { exists = event_target:roz_leader_hinaichigo_global_target@root }
+		every_owned_leader = {
+			limit = {
+				OR = {
+					has_leader_flag = roz_hinaichigo_flag
+					has_trait = leader_trait_roz_hinaichigo_main
+				}
+				NOT = { is_same_value = event_target:roz_leader_hinaichigo_global_target@root }
+			}
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+# ============ 总入口 ============
+roz_dedup_effect = {
+	optimize_memory
+	if = {
+		limit = { has_country_flag = roz_leader_suigintou_get }
+		roz_dedup_suigintou_effect = yes
+	}
+	if = {
+		limit = { has_country_flag = roz_leader_shinku_get }
+		roz_dedup_shinku_effect = yes
+	}
+	if = {
+		limit = { has_country_flag = roz_kirakishou_get }
+		roz_dedup_kirakishou_effect = yes
+	}
+	if = {
+		limit = { has_country_flag = roz_hinaichigo_arrive }
+		roz_dedup_hinaichigo_effect = yes
+	}
+}

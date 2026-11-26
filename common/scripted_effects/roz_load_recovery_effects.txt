@@ -1,0 +1,672 @@
+###########################################
+### 读档完整性校验与自愈
+### scope = country（玩家）
+### 用途：读档后重建领袖切换机制依赖的全局事件目标
+### 背景：有玩家反馈读档会导致全局 target 丢失，
+###       使「缓存国家克隆」这套切换机制失效。
+### 只读档触发一次，不进月度循环，无性能负担。
+###########################################
+
+# ============ 水银灯 ============
+roz_load_recover_suigintou_effect = {
+	# 1. 活领袖 target
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_leader_suigintou_global_target@root }
+			any_owned_leader = { has_leader_flag = roz_suigintou_flag }
+		}
+		random_owned_leader = {
+			limit = { has_leader_flag = roz_suigintou_flag }
+			save_global_event_target_as = roz_leader_suigintou_global_target@root
+		}
+	}
+	# 2. 缓存国家 target（优先新加的国别flag；旧档退回「类型+领袖flag」搜索）
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_suigintou_global_country@root }
+			any_country = { has_country_flag = roz_suigintou_cache_country }
+		}
+		random_country = {
+			limit = { has_country_flag = roz_suigintou_cache_country }
+			save_global_event_target_as = roz_suigintou_global_country@root
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { exists = event_target:roz_suigintou_global_country@root }
+			any_country = {
+				is_country_type = ge_N_Field
+				any_owned_leader = { has_leader_flag = roz_suigintou_flag }
+			}
+		}
+		random_country = {
+			limit = {
+				is_country_type = ge_N_Field
+				any_owned_leader = { has_leader_flag = roz_suigintou_flag }
+			}
+			save_global_event_target_as = roz_suigintou_global_country@root
+		}
+	}
+	# 3. 科学家备份 target
+	if = {
+		limit = {
+			has_country_flag = roz_suigintou_scientist_active
+			exists = event_target:roz_suigintou_global_country@root
+		}
+		event_target:roz_suigintou_global_country@root = {
+			if = {
+				limit = {
+					any_owned_leader = {
+						has_leader_flag = roz_suigintou_flag
+						leader_class = scientist
+					}
+				}
+				random_owned_leader = {
+					limit = {
+						has_leader_flag = roz_suigintou_flag
+						leader_class = scientist
+					}
+					save_global_event_target_as = roz_suigintou_scientist_inactive_temp@root
+				}
+			}
+		}
+	}
+	# 4. 指挥官备份 target
+	if = {
+		limit = {
+			has_country_flag = roz_suigintou_commander_active
+			exists = event_target:roz_suigintou_global_country@root
+		}
+		event_target:roz_suigintou_global_country@root = {
+			if = {
+				limit = {
+					any_owned_leader = {
+						has_leader_flag = roz_suigintou_flag
+						leader_class = commander
+					}
+				}
+				random_owned_leader = {
+					limit = {
+						has_leader_flag = roz_suigintou_flag
+						leader_class = commander
+					}
+					save_global_event_target_as = roz_suigintou_commander_inactive_temp@root
+				}
+			}
+		}
+	}
+	# 5. 自愈：活领袖缺失 → 从备份克隆回来；备份也没有 → 新建
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_leader_suigintou_global_target@root }
+		}
+		if = {
+			limit = {
+				has_country_flag = roz_suigintou_scientist_active
+				exists = event_target:roz_suigintou_scientist_inactive_temp@root
+			}
+			roz_leader_type_switch_clone_from_cache_country_effect = {
+				leader = suigintou
+				leader_sc = shuiyindeng
+				leader_type = scientist
+			}
+			roz_leader_initialize_after_create_effect = {
+				leader = suigintou
+				leader_sc = shuiyindeng
+				leader_type = scientist
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = roz_suigintou_commander_active
+				exists = event_target:roz_suigintou_commander_inactive_temp@root
+			}
+			roz_leader_type_switch_clone_from_cache_country_effect = {
+				leader = suigintou
+				leader_sc = shuiyindeng
+				leader_type = commander
+			}
+			roz_leader_initialize_after_create_effect = {
+				leader = suigintou
+				leader_sc = shuiyindeng
+				leader_type = commander
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = roz_suigintou_scientist_active }
+			roz_leader_type_switch_create_leader_initiate_effect = {
+				leader = suigintou
+				leader_sc = shuiyindeng
+				leader_type = scientist
+				symbolic_trait_1 = leader_trait_ge_meimei_scientist
+				symbolic_trait_2 = leader_trait_ge_N_field_scientist
+				symbolic_trait_3 = leader_trait_ge_mercury_lamp_scientist
+			}
+			roz_leader_initialize_after_create_effect = {
+				leader = suigintou
+				leader_sc = shuiyindeng
+				leader_type = scientist
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = roz_suigintou_commander_active }
+			roz_leader_type_switch_create_leader_initiate_effect = {
+				leader = suigintou
+				leader_sc = shuiyindeng
+				leader_type = commander
+				symbolic_trait_1 = leader_trait_ge_mercury_lamp
+				symbolic_trait_2 = leader_trait_ge_azoth
+				symbolic_trait_3 = leader_trait_ge_N_field
+			}
+			last_created_leader = {
+				add_trait = { trait = leader_trait_ge_Blackwinged_Dragon }
+			}
+			roz_leader_initialize_after_create_effect = {
+				leader = suigintou
+				leader_sc = shuiyindeng
+				leader_type = commander
+			}
+		}
+	}
+}
+
+# ============ 真红 ============
+roz_load_recover_shinku_effect = {
+	# 1. 活领袖 target
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_leader_shinku_global_target@root }
+			any_owned_leader = { has_leader_flag = roz_shinku_flag }
+		}
+		random_owned_leader = {
+			limit = { has_leader_flag = roz_shinku_flag }
+			save_global_event_target_as = roz_leader_shinku_global_target@root
+		}
+	}
+	# 2. 缓存国家 target
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_shinku_global_country@root }
+			any_country = { has_country_flag = roz_shinku_cache_country }
+		}
+		random_country = {
+			limit = { has_country_flag = roz_shinku_cache_country }
+			save_global_event_target_as = roz_shinku_global_country@root
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { exists = event_target:roz_shinku_global_country@root }
+			any_country = {
+				is_country_type = ge_N_Field
+				any_owned_leader = { has_leader_flag = roz_shinku_flag }
+			}
+		}
+		random_country = {
+			limit = {
+				is_country_type = ge_N_Field
+				any_owned_leader = { has_leader_flag = roz_shinku_flag }
+			}
+			save_global_event_target_as = roz_shinku_global_country@root
+		}
+	}
+	# 3. 科学家备份 target
+	if = {
+		limit = {
+			has_country_flag = roz_shinku_scientist_active
+			exists = event_target:roz_shinku_global_country@root
+		}
+		event_target:roz_shinku_global_country@root = {
+			if = {
+				limit = {
+					any_owned_leader = {
+						has_leader_flag = roz_shinku_flag
+						leader_class = scientist
+					}
+				}
+				random_owned_leader = {
+					limit = {
+						has_leader_flag = roz_shinku_flag
+						leader_class = scientist
+					}
+					save_global_event_target_as = roz_shinku_scientist_inactive_temp@root
+				}
+			}
+		}
+	}
+	# 4. 指挥官备份 target
+	if = {
+		limit = {
+			has_country_flag = roz_shinku_commander_active
+			exists = event_target:roz_shinku_global_country@root
+		}
+		event_target:roz_shinku_global_country@root = {
+			if = {
+				limit = {
+					any_owned_leader = {
+						has_leader_flag = roz_shinku_flag
+						leader_class = commander
+					}
+				}
+				random_owned_leader = {
+					limit = {
+						has_leader_flag = roz_shinku_flag
+						leader_class = commander
+					}
+					save_global_event_target_as = roz_shinku_commander_inactive_temp@root
+				}
+			}
+		}
+	}
+	# 5. 行政官备份 target
+	if = {
+		limit = {
+			has_country_flag = roz_shinku_official_active
+			exists = event_target:roz_shinku_global_country@root
+		}
+		event_target:roz_shinku_global_country@root = {
+			if = {
+				limit = {
+					any_owned_leader = {
+						has_leader_flag = roz_shinku_flag
+						leader_class = official
+					}
+				}
+				random_owned_leader = {
+					limit = {
+						has_leader_flag = roz_shinku_flag
+						leader_class = official
+					}
+					save_global_event_target_as = roz_shinku_official_inactive_temp@root
+				}
+			}
+		}
+	}
+	# 6. 自愈：活领袖缺失 → 从备份克隆回来；备份也没有 → 新建
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_leader_shinku_global_target@root }
+		}
+		if = {
+			limit = {
+				has_country_flag = roz_shinku_scientist_active
+				exists = event_target:roz_shinku_scientist_inactive_temp@root
+			}
+			roz_leader_type_switch_clone_from_cache_country_effect = {
+				leader = shinku
+				leader_sc = zhenhong
+				leader_type = scientist
+			}
+			roz_leader_initialize_after_create_effect = {
+				leader = shinku
+				leader_sc = zhenhong
+				leader_type = scientist
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = roz_shinku_commander_active
+				exists = event_target:roz_shinku_commander_inactive_temp@root
+			}
+			roz_leader_type_switch_clone_from_cache_country_effect = {
+				leader = shinku
+				leader_sc = zhenhong
+				leader_type = commander
+			}
+			roz_leader_initialize_after_create_effect = {
+				leader = shinku
+				leader_sc = zhenhong
+				leader_type = commander
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = roz_shinku_official_active
+				exists = event_target:roz_shinku_official_inactive_temp@root
+			}
+			roz_leader_type_switch_clone_from_cache_country_effect = {
+				leader = shinku
+				leader_sc = zhenhong
+				leader_type = official
+			}
+			roz_leader_initialize_after_create_effect = {
+				leader = shinku
+				leader_sc = zhenhong
+				leader_type = official
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = roz_shinku_scientist_active }
+			roz_leader_type_switch_create_leader_initiate_effect = {
+				leader = shinku
+				leader_sc = zhenhong
+				leader_type = scientist
+				symbolic_trait_1 = leader_trait_roz_shinku_main
+				symbolic_trait_2 = leader_trait_roz_shinku_hollye
+			}
+			roz_leader_initialize_after_create_effect = {
+				leader = shinku
+				leader_sc = zhenhong
+				leader_type = scientist
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = roz_shinku_commander_active }
+			roz_leader_type_switch_create_leader_initiate_effect = {
+				leader = shinku
+				leader_sc = zhenhong
+				leader_type = commander
+				symbolic_trait_1 = leader_trait_roz_shinku_main
+				symbolic_trait_2 = leader_trait_roz_shinku_hollye
+			}
+			roz_leader_initialize_after_create_effect = {
+				leader = shinku
+				leader_sc = zhenhong
+				leader_type = commander
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = roz_shinku_official_active }
+			roz_leader_type_switch_create_leader_initiate_effect = {
+				leader = shinku
+				leader_sc = zhenhong
+				leader_type = official
+				symbolic_trait_1 = leader_trait_roz_shinku_main
+				symbolic_trait_2 = leader_trait_roz_shinku_hollye
+			}
+			roz_leader_initialize_after_create_effect = {
+				leader = shinku
+				leader_sc = zhenhong
+				leader_type = official
+			}
+		}
+	}
+}
+
+# ============ 雪华绮晶 ============
+roz_load_recover_kirakishou_effect = {
+	# 1. 活领袖 target
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_leader_kirakishou_global_target@root }
+			any_owned_leader = { has_leader_flag = roz_kirakishou_flag }
+		}
+		random_owned_leader = {
+			limit = { has_leader_flag = roz_kirakishou_flag }
+			save_global_event_target_as = roz_leader_kirakishou_global_target@root
+		}
+	}
+	# 2. 缓存国家 target
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_kirakishou_global_country@root }
+			any_country = { has_country_flag = roz_kirakishou_cache_country }
+		}
+		random_country = {
+			limit = { has_country_flag = roz_kirakishou_cache_country }
+			save_global_event_target_as = roz_kirakishou_global_country@root
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { exists = event_target:roz_kirakishou_global_country@root }
+			any_country = {
+				is_country_type = ge_N_Field
+				any_owned_leader = { has_leader_flag = roz_kirakishou_flag }
+			}
+		}
+		random_country = {
+			limit = {
+				is_country_type = ge_N_Field
+				any_owned_leader = { has_leader_flag = roz_kirakishou_flag }
+			}
+			save_global_event_target_as = roz_kirakishou_global_country@root
+		}
+	}
+	# 3. 行政官备份 target（governor）
+	if = {
+		limit = {
+			has_country_flag = roz_kirakishou_governor_active
+			exists = event_target:roz_kirakishou_global_country@root
+		}
+		event_target:roz_kirakishou_global_country@root = {
+			if = {
+				limit = {
+					any_owned_leader = {
+						has_leader_flag = roz_kirakishou_flag
+						leader_class = official
+					}
+				}
+				random_owned_leader = {
+					limit = {
+						has_leader_flag = roz_kirakishou_flag
+						leader_class = official
+					}
+					save_global_event_target_as = roz_kirakishou_governor_inactive_temp@root
+				}
+			}
+		}
+	}
+	# 4. 指挥官备份 target（admiral）
+	if = {
+		limit = {
+			has_country_flag = roz_kirakishou_admiral_active
+			exists = event_target:roz_kirakishou_global_country@root
+		}
+		event_target:roz_kirakishou_global_country@root = {
+			if = {
+				limit = {
+					any_owned_leader = {
+						has_leader_flag = roz_kirakishou_flag
+						leader_class = commander
+					}
+				}
+				random_owned_leader = {
+					limit = {
+						has_leader_flag = roz_kirakishou_flag
+						leader_class = commander
+					}
+					save_global_event_target_as = roz_kirakishou_admiral_inactive_temp@root
+				}
+			}
+		}
+	}
+	# 5. 自愈：用雪华绮晶自带的 revive（自带无备份新建兜底）
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_leader_kirakishou_global_target@root }
+		}
+		if = {
+			limit = { has_country_flag = roz_kirakishou_governor_active }
+			roz_kirakishou_revive_reset_official = yes
+		}
+		else_if = {
+			limit = { has_country_flag = roz_kirakishou_admiral_active }
+			roz_kirakishou_revive_reset_commander = yes
+		}
+	}
+}
+
+# ============ 雏莓 ============
+roz_load_recover_hinaichigo_effect = {
+	# 1. 活领袖 target
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_leader_hinaichigo_global_target@root }
+			any_owned_leader = { has_leader_flag = roz_hinaichigo_flag }
+		}
+		random_owned_leader = {
+			limit = { has_leader_flag = roz_hinaichigo_flag }
+			save_global_event_target_as = roz_leader_hinaichigo_global_target@root
+		}
+	}
+	# 2. 缓存国家 target（雏莓的缓存国创建时已带 roz_hinaichigo_country 标志）
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_hinaichigo_global_country@root }
+			any_country = { has_country_flag = roz_hinaichigo_country }
+		}
+		random_country = {
+			limit = { has_country_flag = roz_hinaichigo_country }
+			save_global_event_target_as = roz_hinaichigo_global_country@root
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { exists = event_target:roz_hinaichigo_global_country@root }
+			any_country = {
+				is_country_type = ge_N_Field
+				any_owned_leader = { has_leader_flag = roz_hinaichigo_flag }
+			}
+		}
+		random_country = {
+			limit = {
+				is_country_type = ge_N_Field
+				any_owned_leader = { has_leader_flag = roz_hinaichigo_flag }
+			}
+			save_global_event_target_as = roz_hinaichigo_global_country@root
+		}
+	}
+	# 3. 行政官备份 target
+	if = {
+		limit = {
+			has_country_flag = roz_hinaichigo_official_active
+			exists = event_target:roz_hinaichigo_global_country@root
+		}
+		event_target:roz_hinaichigo_global_country@root = {
+			if = {
+				limit = {
+					any_owned_leader = {
+						has_leader_flag = roz_hinaichigo_flag
+						leader_class = official
+					}
+				}
+				random_owned_leader = {
+					limit = {
+						has_leader_flag = roz_hinaichigo_flag
+						leader_class = official
+					}
+					save_global_event_target_as = roz_hinaichigo_official_inactive_temp@root
+				}
+			}
+		}
+	}
+	# 4. 指挥官备份 target
+	if = {
+		limit = {
+			has_country_flag = roz_hinaichigo_commander_active
+			exists = event_target:roz_hinaichigo_global_country@root
+		}
+		event_target:roz_hinaichigo_global_country@root = {
+			if = {
+				limit = {
+					any_owned_leader = {
+						has_leader_flag = roz_hinaichigo_flag
+						leader_class = commander
+					}
+				}
+				random_owned_leader = {
+					limit = {
+						has_leader_flag = roz_hinaichigo_flag
+						leader_class = commander
+					}
+					save_global_event_target_as = roz_hinaichigo_commander_inactive_temp@root
+				}
+			}
+		}
+	}
+	# 5. 自愈：活领袖缺失 → 从备份克隆回来；备份也没有 → 新建
+	if = {
+		limit = {
+			NOT = { exists = event_target:roz_leader_hinaichigo_global_target@root }
+		}
+		if = {
+			limit = {
+				has_country_flag = roz_hinaichigo_official_active
+				exists = event_target:roz_hinaichigo_official_inactive_temp@root
+			}
+			roz_leader_type_switch_clone_from_cache_country_effect = {
+				leader = hinaichigo
+				leader_sc = chumei
+				leader_type = official
+			}
+			roz_leader_initialize_after_create_effect = {
+				leader = hinaichigo
+				leader_sc = chumei
+				leader_type = official
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = roz_hinaichigo_commander_active
+				exists = event_target:roz_hinaichigo_commander_inactive_temp@root
+			}
+			roz_leader_type_switch_clone_from_cache_country_effect = {
+				leader = hinaichigo
+				leader_sc = chumei
+				leader_type = commander
+			}
+			roz_leader_initialize_after_create_effect = {
+				leader = hinaichigo
+				leader_sc = chumei
+				leader_type = commander
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = roz_hinaichigo_official_active }
+			roz_leader_type_switch_create_leader_initiate_effect = {
+				leader = hinaichigo
+				leader_sc = chumei
+				leader_type = official
+				symbolic_trait_1 = leader_trait_roz_hinaichigo_main
+				symbolic_trait_2 = leader_trait_roz_hinaichigo_berry_bell
+			}
+			roz_leader_initialize_after_create_effect = {
+				leader = hinaichigo
+				leader_sc = chumei
+				leader_type = official
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = roz_hinaichigo_commander_active }
+			roz_leader_type_switch_create_leader_initiate_effect = {
+				leader = hinaichigo
+				leader_sc = chumei
+				leader_type = commander
+				symbolic_trait_1 = leader_trait_roz_hinaichigo_main
+				symbolic_trait_2 = leader_trait_roz_hinaichigo_berry_bell
+			}
+			roz_leader_initialize_after_create_effect = {
+				leader = hinaichigo
+				leader_sc = chumei
+				leader_type = commander
+			}
+		}
+	}
+}
+
+# ============ 总入口 ============
+roz_load_recovery_effect = {
+	optimize_memory
+	# owner 目标恒为玩家自己（雪华绮晶/雏莓的 owner 目标此前没有保存点，这里一并补上）
+	save_global_event_target_as = roz_suigintou_owner@root
+	save_global_event_target_as = roz_shinku_owner@root
+	save_global_event_target_as = roz_kirakishou_owner@root
+	save_global_event_target_as = roz_hinaichigo_owner@root
+	if = {
+		limit = { has_country_flag = roz_leader_suigintou_get }
+		roz_load_recover_suigintou_effect = yes
+	}
+	if = {
+		limit = { has_country_flag = roz_leader_shinku_get }
+		roz_load_recover_shinku_effect = yes
+	}
+	if = {
+		limit = { has_country_flag = roz_kirakishou_get }
+		roz_load_recover_kirakishou_effect = yes
+	}
+	if = {
+		limit = { has_country_flag = roz_hinaichigo_arrive }
+		roz_load_recover_hinaichigo_effect = yes
+	}
+}

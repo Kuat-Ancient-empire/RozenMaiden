@@ -1,0 +1,20 @@
+# ============================================================
+# 领袖「当前是否由玩家拥有」守卫
+# scope = country
+# 用于在备份/切换/自愈等操作前判断：该玩偶的 global_target
+# 是否仍指向一个由玩家拥有的领袖。
+# 流放（exile_leader_as）后领袖 owner 为空 → 返回 false，
+# 从而在剧情下线期间跳过备份/切换/自愈。
+# ============================================================
+is_roz_suigintou_leader_active = {
+	any_owned_leader = { is_same_value = event_target:roz_leader_suigintou_global_target@root }
+}
+is_roz_shinku_leader_active = {
+	any_owned_leader = { is_same_value = event_target:roz_leader_shinku_global_target@root }
+}
+is_roz_kirakishou_leader_active = {
+	any_owned_leader = { is_same_value = event_target:roz_leader_kirakishou_global_target@root }
+}
+is_roz_hinaichigo_leader_active = {
+	any_owned_leader = { is_same_value = event_target:roz_leader_hinaichigo_global_target@root }
+}

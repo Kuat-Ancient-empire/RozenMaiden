@@ -311,7 +311,7 @@ country_event = {
 		# 		}
 		# 		NOT = {
 		# 			#在决战墨水人
-		# 			has_country_flag = unholy_invasion_defend_proj_aggressive
+		# 			has_country_flag = roz_unholy_invasion_defend_proj_aggressive
 		# 		}
 		# 	}
 		# 	roz_suigintou_revive_reset_scientist = yes
@@ -335,7 +335,7 @@ country_event = {
 		# 		}
 		# 		NOT = {
 		# 			#决战墨水人
-		# 			has_country_flag = unholy_invasion_defend_proj_aggressive
+		# 			has_country_flag = roz_unholy_invasion_defend_proj_aggressive
 		# 		}
 		# 	}
 		# 	roz_suigintou_revive_reset_admiral = yes
@@ -372,7 +372,7 @@ country_event = {
 				exists = event_target:roz_leader_kirakishou_global_target@root
 				NOT = {
 					#在决战墨水人
-					has_country_flag = unholy_invasion_defend_proj_aggressive
+					has_country_flag = roz_unholy_invasion_defend_proj_aggressive
 				}
 			}
 			roz_krks_official_backup = yes
@@ -564,30 +564,47 @@ country_event = {
 				has_leader_flag = roz_suigintou_flag
 				has_leader_flag = roz_kirakishou_flag
 				has_leader_flag = roz_shinku_flag
+				has_leader_flag = roz_hinaichigo_flag
 			}
 		}
 		#not active flag?
 	}
 	immediate = {	#领袖意外死亡记录当前好感度数值
 		#clear_variable = roz_suigintou_affection
-		switch = {
-			trigger = has_leader_flag
-			roz_suigintou_flag = {
-				set_variable = {
-					which = roz_suigintou_affection
-					value = from.roz_suigintou_affection
+		from? = {
+			switch = {
+				trigger = has_leader_flag
+				roz_suigintou_flag = {
+					root = {
+						set_variable = {
+							which = roz_leader_aft_suigintou
+							value = prev.roz_suigintou_affection
+						}
+					}
 				}
-			}
-			roz_kirakishou_flag = {
-				set_variable = {
-					which = roz_leader_aft_krks
-					value = prev.roz_kirakishou_affection
+				roz_kirakishou_flag = {
+					root = {
+						set_variable = {
+							which = roz_leader_aft_krks
+							value = prev.roz_kirakishou_affection
+						}
+					}
 				}
-			}
-			roz_shinku_flag = {
-				set_variable = {
-					which = roz_leader_aft_shinku
-					value = from.roz_shinku_affection
+				roz_shinku_flag = {
+					root = {
+						set_variable = {
+							which = roz_leader_aft_shinku
+							value = prev.roz_shinku_affection
+						}
+					}
+				}
+				roz_hinaichigo_flag = {
+					root = {
+						set_variable = {
+							which = roz_leader_aft_hinaichigo
+							value = prev.roz_hinaichigo_affection
+						}
+					}
 				}
 			}
 		}

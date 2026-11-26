@@ -1,5 +1,6 @@
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
     key = "roz_abyss_churning_locus_titan"
     size = titanic
     type = instant
@@ -47,6 +48,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
     key = "roz_abyss_rift_cascade_xl"
     size = extra_large
     type = instant
@@ -95,6 +97,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
     key = "roz_abyss_rift_cascade_l"
     size = large
     type = instant
@@ -138,6 +141,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
     key = "roz_abyssal_glare"
     size = point_defence
     type = point_defence
@@ -178,6 +182,7 @@ weapon_component_template = {
 }
 
 weapon_component_template = {
+	military_power_multiplier = 0.5
     key = "roz_reality_disruptor"
     size = torpedo
     type = missile
@@ -223,6 +228,7 @@ weapon_component_template = {
 }
 
 strike_craft_component_template = {
+	military_power_multiplier = 0.5
     key = "roz_abyss_swarmers"
     entity = "roz_abyss_swarmers_entity"
     size = large
@@ -261,6 +267,7 @@ strike_craft_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
     key = "roz_abyss_power_core"
     size = small
     icon = "GFX_ship_part_roz_abyss_vortex_flat"
@@ -285,6 +292,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
     key = "roz_abyss_sensor"
     size = small
     icon = "GFX_ship_part_roz_abyss_eye_circle"
@@ -309,6 +317,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
     key = "roz_abyss_FTL"
     size = small
     icon = "GFX_ship_part_roz_abyss_maelstrom_flat"
@@ -335,6 +344,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
     key = "roz_abyss_thruster"
     size = small
     icon = "GFX_ship_part_roz_abyss_thruster"
@@ -359,6 +369,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
     key = "roz_abyss_master_mind_picket"
     size = small
     icon = "GFX_ship_part_roz_abyss_vortex"
@@ -386,6 +397,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
     key = "roz_abyss_master_mind_line"
     size = small
     icon = "GFX_ship_part_roz_abyss_vortex"
@@ -413,6 +425,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
     key = "roz_abyss_master_mind_artillery"
     size = small
     icon = "GFX_ship_part_roz_abyss_vortex"
@@ -441,6 +454,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
     key = "roz_abyss_buff_aura"
     size = aux
     icon = "GFX_ship_part_roz_abyss_eye_flat"
@@ -510,6 +524,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
 	key = "roz_abyss_aux"
 	size = aux
 	icon = "GFX_ship_part_roz_abyss_aux"
@@ -529,6 +544,7 @@ utility_component_template = {
 }
 
 utility_component_template = {
+	military_power_multiplier = 0.5
     key = "roz_abyss_armor"
     size = large
     icon = "GFX_ship_part_roz_abyss_armor"

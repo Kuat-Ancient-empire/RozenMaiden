@@ -113,6 +113,8 @@ generate_sgt_site_on_game_start_when_singleplayer = {
 }
 
 create_ge_suigintou_scientist = {
+	if = {
+		limit = { is_roz_suigintou_leader_active = yes }
 	###水银灯-做科学家
 	optimize_memory
 	set_country_flag = roz_suigintou_scientist_active
@@ -162,11 +164,14 @@ create_ge_suigintou_scientist = {
 		leader_sc = shuiyindeng
 		leader_type = scientist
 	}
+	}
 }
 
 
 
 create_ge_suigintou_admiral = {
+	if = {
+		limit = { is_roz_suigintou_leader_active = yes }
 	###水银灯-做舰队司令
 	optimize_memory
 	set_country_flag = roz_suigintou_commander_active
@@ -219,6 +224,7 @@ create_ge_suigintou_admiral = {
 		leader = suigintou
 		leader_sc = shuiyindeng
 		leader_type = commander
+	}
 	}
 }
 
@@ -441,7 +447,7 @@ roz_suigintou_scientist_backup = {
 	if = {
 		limit = {
 			has_country_flag = roz_suigintou_scientist_active
-			exists = event_target:roz_leader_suigintou_global_target@root
+			is_roz_suigintou_leader_active = yes
 			event_target:roz_leader_suigintou_global_target@root? = {
 				leader_class = scientist
 			}
@@ -479,7 +485,7 @@ roz_suigintou_admiral_backup = {
 	if = {
 		limit = {
 			has_country_flag = roz_suigintou_commander_active
-			exists = event_target:roz_leader_suigintou_global_target@root
+			is_roz_suigintou_leader_active = yes
 			event_target:roz_leader_suigintou_global_target@root? = {
 				leader_class = commander
 			}
