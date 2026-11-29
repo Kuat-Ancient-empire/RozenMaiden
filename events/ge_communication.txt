@@ -11,15 +11,15 @@ country_event = {
 	}
 	is_triggered_only = yes
 	trigger = {
-		NOT = { exists = event_target:roz_suigintou_global_country@root }
+		#NOT = { exists = event_target:roz_suigintou_global_country@root }
 	}
 	option = {
 		name = ge_communication.0.a
 		response_text = ge_communication.0.a.response
 		custom_tooltip = ge_communication.0.a_tooltip		#通讯已建立
 		hidden_effect = {
-			country_event = { id = ge_communication.1 }
-			country_event = { id = roz_shinku_evt.1 days = 180 random = 180 }
+			#country_event = { id = ge_communication.1 }
+			#country_event = { id = roz_shinku_evt.1 days = 180 random = 180 }
 		}
 	}
 }
@@ -45,6 +45,8 @@ country_event = {
 		create_country = {
 			name = "NAME_nfield"
 			type = ge_N_Field
+			species = owner_main_species
+			auto_delete = no
 			flag = {
 				icon = {
 					category = "nfield_flags"

@@ -1369,6 +1369,7 @@ country_event = {
 	immediate = {
 		create_country = {
 			type = ge_N_Field
+			species = owner_main_species
 			effect = {
 				save_global_event_target_as = ge_X_country
 				set_name = {

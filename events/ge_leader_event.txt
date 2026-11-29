@@ -114,6 +114,12 @@ country_event = {
 				id = ge_communication.0
 			}
 			country_event = {
+				id = ge_communication.1	#直接创建N之领域国家（兼容少前OGAS：不依赖外交事件显示）
+			}
+			country_event = {
+				id = roz_shinku_evt.1 days = 180 random = 180	#直接启动真红事件链（兼容少前OGAS：不依赖外交事件显示）
+			}
+			country_event = {
 				id = ge_affection.11
 			}
 			save_event_target_as = this_country
